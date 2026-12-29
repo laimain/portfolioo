@@ -1,0 +1,25 @@
+
+
+
+/* Project mode: compact control in the gallery, not page navigation. */
+ .portfolio-mode{position:relative;display:grid;grid-template-columns:1fr 1fr;width:100%;margin-top:24px;padding:4px;gap:4px;border:1px solid #ffffff25;background:#ffffff06;isolation:isolate;border-radius:4px}
+.portfolio-tab{position:relative;z-index:1;cursor:pointer;color:#aaa;line-height:1.3;padding:13px 6px;font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;transition:color .25s;text-align:center;min-width:0;border:none;background:transparent}
+.portfolio-tab.active{color:#090909}.portfolio-tab:focus-visible{outline:2px solid #aaa;outline-offset:3px}
+.portfolio-mode-indicator{position:absolute;inset:4px auto 4px 4px;width:calc(50% - 6px);background:#f4f4f4;border-radius:2px;transition:transform .32s cubic-bezier(.22,1,.36,1);z-index:0}
+.portfolio-mode[data-mode=agr] .portfolio-mode-indicator{transform:translateX(calc(100% + 4px))}
+.portfolio-panel[hidden]{display:none!important}.portfolio-panel{transform:translateY(0);opacity:1;transition:opacity .22s ease,transform .28s cubic-bezier(.22,1,.36,1)}
+.portfolio-panel.switch-out,.portfolio-panel.switch-in{opacity:0;transform:translateY(12px)}.portfolio-panel.switch-out{transform:translateY(-8px);pointer-events:none}
+
+#agr-panel{position:relative}
+.card-frame{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#282a2b 0%,#151617 45%,#080909 90%)}
+ .card-frame .render-loading{z-index:0}.card-frame.loaded .render-loading{display:none}
+.card-frame .hero-stage{z-index:3}
+body.frame{margin:0;overflow:hidden;background:#111}body.frame #scroll-container{padding:0!important;height:100vh!important;overflow:hidden;background:#111}body.frame #scroll-container .render-container{height:100vh!important;min-height:0;max-height:none;aspect-ratio:auto}
+@media(max-width:1023px){.portfolio-mode{margin-top:20px}.portfolio-tab{font-size:10px;padding:12px 4px}}
+@media(prefers-reduced-motion:reduce){.portfolio-panel,.portfolio-mode-indicator{transition:none!important}}
+
+/* Use the requested mode on first paint, before the tab script has loaded. */
+html[data-initial-portfolio-mode="agr"] #viz-panel{display:none!important}
+html[data-initial-portfolio-mode="agr"] #agr-panel[hidden]{display:flex!important}
+/* The background is a fixed studio gradient, without model-dependent projected shadows. */
+.hero-stage model-viewer{background:transparent!important}

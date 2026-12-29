@@ -1,0 +1,13 @@
+/* Only the interactive render-slot contents are styled here. All outer spacing,
+   typography, grid and render-container sizing come from portfolio1 source CSS. */
+#scroll-container .card-frame::after{content:none;pointer-events:none}
+#scroll-container .hero-stage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#282a2b 0%,#151617 45%,#080909 90%);isolation:isolate}
+.hero-stage model-viewer{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s ease;--poster-color:transparent}.hero-stage.ready model-viewer{opacity:1}.stage-status{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;z-index:5;pointer-events:none;color:#b9b9b9;font-size:11px;letter-spacing:.04em}.stage-status[hidden]{display:none}.hero-stage.error .render-loading-ring{display:none}
+
+.hero-stage model-viewer{touch-action:pan-y}
+@media(prefers-reduced-motion:reduce){.hero-stage model-viewer{transition:none}}
+
+.viewport-controls{position:absolute;bottom:15px;right:13px;display:flex;gap:5px;z-index:20}.viewport-controls button{width:33px;height:33px;border:1px solid #555;background:#090909c0;color:#eaeaea;font-size:17px;font-weight:400;border-radius:4px;line-height:30px;padding:0;touch-action:manipulation;cursor:pointer}.viewport-controls button:hover:not(:disabled){background:#2e2e2e;border-color:#aaa}.viewport-controls button:disabled{opacity:.35;cursor:default}.viewport-controls button:focus-visible{outline:2px solid #fff}
+#scroll-container .card-frame:fullscreen{height:100vh!important;height:100dvh!important;width:100vw!important;max-height:none;aspect-ratio:auto}
+@media(max-width:540px){.viewport-controls{right:7px;bottom:7px}.viewport-controls button{width:30px;height:30px;line-height:25px}}
+.card-frame:fullscreen .hero-stage model-viewer{touch-action:none}
