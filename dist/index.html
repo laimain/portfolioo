@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="ru">
+<head>
+<link rel="describedby" href="credits.html" title="Авторы и лицензии моделей">
+<link rel="license" href="credits.html">
+<script>document.documentElement.dataset.initialPortfolioMode=new URLSearchParams(location.search).get("mode")==="agr"?"agr":"viz";</script>
+<style id="portfolio-initial-state">
+html[data-initial-portfolio-mode="agr"] #viz-panel{display:none!important}
+html[data-initial-portfolio-mode="agr"] #agr-panel[hidden]{display:flex!important}
+html[data-initial-portfolio-mode="agr"] .portfolio-mode-indicator{transform:translateX(calc(100% + 4px))!important}
+html[data-initial-portfolio-mode="agr"] #agr-tab{color:#090909!important}
+html[data-initial-portfolio-mode="agr"] #viz-tab{color:#aaa!important}
+html[data-initial-portfolio-mode] .portfolio-mode-indicator,html[data-initial-portfolio-mode] .portfolio-tab,html[data-initial-portfolio-mode] .portfolio-panel{transition:none!important;animation:none!important}
+</style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Лев Андреев · 3D-портфолио</title>
+<!-- Typography: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- FontAwesome for precise UI icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+
+<style>
+        body {
+            background-color: #070707;
+            color: #EAEAEA;
+            overscroll-behavior: none; 
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Анимации появления блоков */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-item.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    
+        /* Адаптация рендеров под мобильные устройства */
+        @media (max-width: 1023px) {
+            .render-container {
+                height: auto !important;
+                aspect-ratio: 16 / 9;
+            }
+        }
+
+        /* iOS Safari fixes */
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+        body {
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        @media (max-width: 768px) {
+            .render-container,
+            .render-container * {
+                -webkit-tap-highlight-color: transparent;
+            }
+        }
+</style>
+
+<style id="mobile-tailwind-fallback">
+/* Fallback styles for mobile browsers when Tailwind CDN is unavailable */
+*{box-sizing:border-box}
+html{background:#070707}
+body{margin:0;background:#070707;color:#eaeaea;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{min-height:100vh}
+aside{background:#070707;color:#fff;display:flex;flex-direction:column;padding:2rem;border-color:rgba(255,255,255,.1)}
+section{background:#0a0a0a;padding:1rem}
+h1{font-size:2.25rem;line-height:.9;font-weight:900;text-transform:uppercase;letter-spacing:-.05em;margin:0 0 1rem}
+h2{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:#888;border-left:2px solid #fff;padding-left:1rem}
+p{line-height:1.625;font-weight:300}
+h3{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase}
+a{text-decoration:none}
+img{display:block}
+.render-container{position:relative;width:100%;height:50vh;overflow:hidden;background:#111}
+@media(max-width:1023px){
+ main{display:block}
+ aside{min-height:auto}
+ section{min-height:auto}
+ .render-container{height:auto;aspect-ratio:16/9}
+}
+</style>
+<style id="portfolio-sidebar-spacing">
+aside.portfolio-sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: clamp(1.5rem, 2.5vw, 2rem);
+    height: auto;
+    min-height: 0;
+    align-self: start;
+    padding-bottom: 1.5rem;
+}
+aside.portfolio-sidebar .portfolio-summary { display: contents; }
+aside.portfolio-sidebar > div,
+aside.portfolio-sidebar .portfolio-summary > * {
+    flex: 0 0 auto;
+    margin: 0;
+}
+aside.portfolio-sidebar h2 { margin-bottom: 0; }
+aside.portfolio-sidebar h3 { margin-top: 0; }
+@media (min-width: 1024px) and (max-height: 850px) {
+    aside.portfolio-sidebar { position: static; }
+}
+</style>
+<style id="gallery-continuation">
+#scroll-container .reveal-trigger { min-width: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .reveal-item { transform: none; transition: none; }
+}
+
+#scroll-container > div {
+    gap: clamp(1.5rem, 3vh, 2rem);
+}
+@media (min-width: 1024px) {
+    #scroll-container article .render-container {
+        height: 60vh;
+        height: 60svh;
+    }
+}
+</style>
+<style id="portfolio-friendly-copy">
+.portfolio-contact-intro { margin: 0 0 1.25rem; font-size: .9375rem; line-height: 1.6; color: #aaa; }
+</style>
+<style id="portfolio-closing-spacing">
+#scroll-container { padding-bottom: 0; }
+#scroll-container > div { padding-bottom: 0; }
+#scroll-container .portfolio-closing {
+    /* The gallery gap supplies the first half of the upper spacing. */
+    --closing-gap: clamp(1.5rem, 3vh, 2rem);
+    padding-top: var(--closing-gap);
+    padding-bottom: calc(var(--closing-gap) * 2);
+}
+</style>
+<style id="phone-single-line">
+aside.portfolio-sidebar { container-type: inline-size; }
+aside.portfolio-sidebar a[href^="tel:"] {
+    flex-wrap: nowrap;
+    gap: .75rem;
+    padding-inline: clamp(.75rem, 4cqw, 1.5rem);
+}
+aside.portfolio-sidebar a[href^="tel:"] > span:first-child {
+    white-space: nowrap;
+    flex: 0 0 auto;
+    gap: .625rem;
+    font-size: clamp(.625rem, 4cqw, .875rem);
+    letter-spacing: .04em;
+}
+aside.portfolio-sidebar a[href^="tel:"] > span:last-child {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: .625rem;
+    letter-spacing: .06em;
+}
+@container (max-width: 340px) {
+    aside.portfolio-sidebar a[href^="tel:"] > span:last-child { display: none; }
+}
+</style>
+<style id="project-caption-spacing">
+#scroll-container article > div:first-child {
+    padding-top: 1.5rem;
+    padding-bottom: .5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .2);
+}
+@media (min-width: 1024px) {
+    aside.portfolio-sidebar { border-right-width: 0; }
+    #scroll-container {
+        border-left: 1px solid rgba(255, 255, 255, .1);
+        min-height: 100vh;
+        min-height: 100svh;
+    }
+}
+</style>
+<style id="project-title-tracking">
+#scroll-container article h3 {
+    letter-spacing: -.015em;
+    word-spacing: .08em;
+}
+</style>
+<style id="render-loading-ui">
+
+#scroll-container .render-container img { opacity: 0 !important; transition: opacity .7s ease; }
+#scroll-container .render-container:not(.show-night) .day-image[data-ready="true"],
+#scroll-container .render-container.show-night .night-img[data-ready="true"] { opacity: 1 !important; }
+.render-loading {
+    position: absolute; inset: 0; z-index: 15;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; pointer-events: none; color: rgba(255,255,255,.45);
+    background: transparent; opacity: 1; visibility: visible;
+    transition: opacity .55s ease, visibility .55s;
+}
+.render-loading-ring {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,.1);
+    border-top-color: rgba(255,255,255,.65);
+    animation: render-loading-spin 1.3s linear infinite;
+}
+.render-ready .render-loading { opacity: 0; visibility: hidden; }
+.render-failed .render-loading-ring { display: none; }
+@keyframes render-loading-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+    .render-loading-ring { animation: none; }
+    .render-loading, #scroll-container .render-container img { transition: none; }
+}
+</style>
+<script id="render-loading-controller">window.portfolioRefresh = function(container) {
+    if (!container) return;
+    const night=!!container.querySelector('.toggle-night')?.checked;
+    const image=container.querySelector(night?'.night-img':'.day-image');
+    if (!image) return;
+    // Fetch only the selected view; the other view loads when requested.
+    if(image.dataset.src&&!image.getAttribute('src')&&(container.dataset.near==='true'||image.dataset.requested==='true')) {
+        image.loading='eager';
+        if(image.id==='loading-image-0')image.fetchPriority='high';
+        image.src=image.dataset.src;
+    }
+    container.classList.toggle('has-ready-day',container.querySelector('.day-image')?.dataset.ready==='true');
+    const ready=image.dataset.ready==='true',failed=image.dataset.failed==='true';
+    if(ready)container.classList.toggle('show-night',night);
+    const visible=container.querySelector(container.classList.contains('show-night')?'.night-img':'.day-image');
+    const hasVisible=visible?.dataset.ready==='true';
+    container.classList.toggle('render-ready',ready||hasVisible);
+    container.classList.toggle('render-failed',failed&&!hasVisible);
+    container.setAttribute('aria-busy',String(!ready&&!failed));
+    for(const [selector,on] of [['.day-label',!night],['.night-label',night]]) {
+        const label=container.querySelector(selector);
+        label?.classList.toggle('text-white',on);label?.classList.toggle('text-white/40',!on);
+    }
+};
+window.portfolioImageLoaded=async function(image) {
+    if(image.dataset.ready==='true')return;
+    try{if(image.decode)await image.decode();}catch(e){if(!image.naturalWidth)return portfolioImageFailed(image);}
+    image.dataset.ready='true';delete image.dataset.failed;
+    const host=image.closest('.render-container');
+    portfolioRefresh(host);
+    // Warm the alternate view after the day image has appeared, at low priority.
+    if(image.classList.contains('day-image')&&!host.dataset.nightPreloadScheduled){
+        host.dataset.nightPreloadScheduled='true';
+        setTimeout(()=>{
+            const alternate=host.querySelector('.night-img');
+            if(host.dataset.near==='true'&&alternate?.dataset.src&&!alternate.getAttribute('src')){
+                alternate.loading='eager';alternate.fetchPriority='low';alternate.src=alternate.dataset.src;
+            }
+        },1500);
+    }
+};
+window.portfolioImageFailed=function(image) {
+    image.dataset.failed='true';portfolioRefresh(image.closest('.render-container'));
+};
+window.portfolioRegister=function(i) {
+    const payload=document.getElementById('loading-data-'+i),image=document.getElementById('loading-image-'+i);
+    image.dataset.src=payload.textContent.trim();payload.remove();
+    portfolioRefresh(image.closest('.render-container'));
+};
+document.addEventListener('change',function(e){
+    if(!e.target.matches('.toggle-night'))return;
+    const host=e.target.closest('.render-container');
+    const selected=host.querySelector(e.target.checked?'.night-img':'.day-image');
+    if(selected)selected.dataset.requested='true';portfolioRefresh(host);
+});
+window.portfolioObserve=function(){
+    const hosts=document.querySelectorAll('.render-container');
+    if(!('IntersectionObserver' in window)){hosts.forEach(h=>{h.dataset.near='true';portfolioRefresh(h);});return;}
+    const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+        if(e.isIntersecting){e.target.dataset.near='true';portfolioRefresh(e.target);}
+    }),{rootMargin:'400px 0px',threshold:0});
+    hosts.forEach(h=>observer.observe(h));
+};</script>
+<style id="mobile-first-render-preview">
+@media (max-width: 767px) {
+    aside.portfolio-sidebar {
+        padding: 24px;
+        gap: 20px;
+    }
+    aside.portfolio-sidebar h1 {
+        font-size: clamp(32px, 9vw, 42px);
+        line-height: 1;
+        margin-bottom: 16px;
+    }
+    aside.portfolio-sidebar h1 br { display: none; }
+    aside.portfolio-sidebar h2 { font-size: 12px; line-height: 1.5; }
+    aside.portfolio-sidebar .portfolio-summary > p { font-size: 15px; line-height: 1.55; }
+    aside.portfolio-sidebar h3 { font-size: 11px; }
+    aside.portfolio-sidebar .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 12px; }
+    aside.portfolio-sidebar .portfolio-contact-intro {
+        font-size: 14px; line-height: 1.5; margin-bottom: 16px;
+    }
+    aside.portfolio-sidebar > div:last-child > h3 { margin-bottom: 12px; }
+    aside.portfolio-sidebar > div:last-child > .flex { gap: 10px; }
+    aside.portfolio-sidebar a[href^="tel:"],
+    aside.portfolio-sidebar a[href^="https://t.me/"] { padding-block: 14px; }
+    #scroll-container { padding-top: 0; }
+    #scroll-container > div { padding-top: 0; }
+    #scroll-container article:first-of-type > div:first-child { padding-top: 8px; }
+}
+@media (max-width: 767px) and (max-height: 740px) {
+    aside.portfolio-sidebar { padding: 20px 24px; gap: 18px; }
+    aside.portfolio-sidebar .portfolio-contact-intro { display: none; }
+}
+</style>
+<style id="visible-render-placeholders">
+/* The image fades after decode; its loading indicator must never inherit a hidden card. */
+#scroll-container article.reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+}
+#scroll-container .render-loading-ring {
+    display: block;
+    flex: 0 0 28px;
+    box-sizing: border-box;
+}
+#scroll-container .portfolio-closing h4 {
+    letter-spacing: -.015em;
+    word-spacing: .08em;
+}
+</style>
+<style id="consistent-portfolio-typography">
+#scroll-container article h3,
+#scroll-container .extended-portfolio-heading h2 {
+    font-family: inherit;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -.015em;
+    word-spacing: .08em;
+    color: #fff;
+    margin: 0;
+}
+#scroll-container article > div:first-child > div > span {
+    display: block;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    color: #888;
+    margin: 0 0 4px;
+    text-transform: uppercase;
+}
+#scroll-container .extended-portfolio-heading {
+    border-top: 1px solid rgba(255,255,255,.2);
+    padding-top: 32px;
+}
+#scroll-container .extended-portfolio-heading h2 {
+    border: 0;
+    padding: 0;
+}
+@media (min-width: 768px) {
+    #scroll-container article h3,
+    #scroll-container .extended-portfolio-heading h2 {
+        font-size: 30px;
+        line-height: 36px;
+    }
+}
+@media (hover: hover) {
+    #scroll-container article:hover h3 { color: #d1d5db; }
+}
+</style>
+<style id="extended-portfolio-heading-size">
+#scroll-container .extended-portfolio-heading h2 { font-size: 28px; line-height: 36px; }
+@media (min-width: 768px) {
+    #scroll-container .extended-portfolio-heading h2 { font-size: 36px; line-height: 42px; }
+}
+</style>
+<style id="panorama-viewer-style">
+.portfolio-panorama{position:relative;width:100%;height:60vh;height:60svh;min-height:300px;background:#111;overflow:hidden;color:white}
+.portfolio-panorama canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none;outline-offset:-3px}
+.portfolio-panorama canvas.dragging{cursor:grabbing}
+.panorama-status{position:absolute;inset:0;display:grid;place-items:center;background:#111;font-size:14px;pointer-events:none}
+.panorama-status[hidden]{display:none}
+.panorama-hint{position:absolute;left:16px;top:16px;padding:10px 14px;background:rgba(0,0,0,.6);border:1px solid #ffffff26;font-size:12px;letter-spacing:.04em;pointer-events:none}
+.panorama-controls{position:absolute;bottom:16px;right:16px;display:flex;gap:6px}
+.panorama-controls button{width:42px;height:42px;border:1px solid #ffffff40;background:rgba(0,0,0,.65);color:white;font:24px Arial;cursor:pointer;border-radius:0}
+.panorama-controls button:hover{background:#333}.panorama-controls button:focus-visible{outline:2px solid white}
+.portfolio-panorama:fullscreen{height:100vh;width:100vw}
+.portfolio-panorama.panorama-expanded{position:fixed;inset:0;width:100vw;height:100dvh;z-index:9999}
+@media(max-width:767px){.portfolio-panorama{height:55svh;min-height:280px}.panorama-hint{font-size:10px;left:10px;top:10px}}
+</style>
+<style id="a45-image-proportions">#scroll-container article .a45-day-night{height:auto;aspect-ratio:16/9}#scroll-container .a45-day-night img{object-fit:contain}</style>
+<style id="grouped-project-spacing">
+#scroll-container .project-group > .render-container + .render-container,
+#scroll-container .project-group > .portfolio-panorama + .portfolio-panorama {
+    margin-top: clamp(16px, 2vw, 24px);
+}
+</style>
+<style id="immediate-loading-placeholders">
+#scroll-container article.reveal-item {opacity:1;transform:none;}
+#scroll-container .render-container {flex-shrink:0;min-height:180px;}
+#scroll-container .render-loading {z-index:15;background:#111;transition:none;}
+#scroll-container .render-loading-ring {display:block;animation:render-loading-spin 1.3s linear infinite;}
+#scroll-container .render-ready .render-loading {opacity:0;visibility:hidden;}
+</style>
+<style id="paired-view-transition">
+/* Keep an opaque day layer underneath the fading night layer. */
+#scroll-container .render-container .day-image[data-ready="true"] {opacity:1!important;z-index:0;}
+#scroll-container .render-container .night-img {z-index:1;}
+/* A short decode should not flash a loading overlay over an existing view. */
+#scroll-container .has-ready-day .render-loading {opacity:0!important;visibility:hidden!important;animation:none!important;}
+@keyframes wait-for-night {from {opacity:0;visibility:hidden;} to {opacity:0;visibility:hidden;}}
+</style>
+<style id="touch-tour-scroll">
+.panorama-touch-mode {display:none;}
+@media (any-pointer:coarse) {
+ .portfolio-panorama canvas {touch-action:pan-y pinch-zoom;}
+ .portfolio-panorama.panorama-interactive canvas {touch-action:none;}
+ .portfolio-panorama .panorama-hint {display:none;}
+ .portfolio-panorama .panorama-touch-mode {
+   display:block;position:absolute;top:12px;left:12px;z-index:5;
+   padding:12px 16px;border:1px solid #ffffff66;background:rgba(0,0,0,.8);
+   color:white;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;touch-action:manipulation;
+ }
+ .portfolio-panorama.panorama-interactive .panorama-touch-mode {width:42px;height:42px;padding:0;border:1px solid #ffffff40;border-radius:0;background:rgba(0,0,0,.65);color:white;font:24px Arial;display:grid;place-items:center;}
+}
+</style>
+<style id="telegram-contact-alignment">
+aside.portfolio-sidebar a[href="https://t.me/laimain"] {
+    padding-inline: calc(clamp(.75rem, 4cqw, 1.5rem) + 1px);
+}
+aside.portfolio-sidebar a[href="https://t.me/laimain"] > span:first-child {
+    gap: .625rem;
+}
+aside.portfolio-sidebar a[href="https://t.me/laimain"] > span:first-child > i {
+    font-size: 1.125rem;
+}
+</style>
+<link rel="stylesheet" href="assets/site-20261201.css"/>
+<link rel="preload" as="image" href="https://laimain.github.io/portfolio1/assets/embedded/loading-data-0.jpg" fetchpriority="high"/>
+<style id="render-image-interaction">.render-container,.render-container img,.portfolio-panorama canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;}
+.render-container::after{content:"";position:absolute;inset:0;z-index:2;}</style>
+<link rel="icon" href="https://laimain.github.io/portfolio1/assets/favicon-la-squircle-v3.svg" type="image/svg+xml"/>
+<link rel="icon" href="https://laimain.github.io/portfolio1/assets/favicon-la-squircle-v3.ico" sizes="16x16 32x32 48x48 64x64"/>
+<link rel="apple-touch-icon" href="https://laimain.github.io/portfolio1/assets/apple-touch-icon-la-squircle-v3.png" sizes="180x180"/>
+<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="combined-v46.css"><link rel="stylesheet" href="style-v44.css"></head>
+<body class="antialiased selection:bg-brand-white selection:text-brand-black">
+<main class="relative grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+<!-- ========================================== -->
+<!-- ЛЕВАЯ КОЛОНКА: ИНФО (ФИКСИРОВАННАЯ)        -->
+<!-- ========================================== -->
+<aside class="portfolio-sidebar lg:col-span-5 lg:sticky lg:top-0 bg-brand-black flex flex-col border-b lg:border-b-0 lg:border-r border-white/10 p-8 md:p-12 lg:p-16 z-30">
+<div class="reveal-item active">
+<h1 class="text-4xl md:text-6xl lg:text-[4rem] font-black uppercase tracking-tighter leading-[0.9] mb-4 text-brand-white">
+                    Lev<br/> Andreev
+                </h1>
+<h2 class="text-xs md:text-sm tracking-[0.2em] font-medium uppercase text-brand-gray border-l-2 border-brand-white pl-4">
+                    Architectural CGI Artist
+                </h2><div class="portfolio-mode" role="tablist" aria-label="Направление портфолио" data-mode="viz"><span class="portfolio-mode-indicator" aria-hidden="true"></span><button type="button" class="portfolio-tab active" id="viz-tab" role="tab" aria-selected="true" aria-controls="viz-panel">Визуализация</button><button type="button" class="portfolio-tab" id="agr-tab" role="tab" aria-selected="false" aria-controls="agr-panel">АГР</button></div><script id="portfolio-initial-tabs">(()=>{const m=document.documentElement.dataset.initialPortfolioMode;if(m!=="agr")return;const q=document.querySelector(".portfolio-mode");q.dataset.mode="agr";for(const t of q.querySelectorAll(".portfolio-tab")){const on=t.id==="agr-tab";t.classList.toggle("active",on);t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1}})();</script>
+</div>
+<div class="portfolio-summary reveal-item active" style="transition-delay: 100ms;">
+<p class="text-base md:text-lg font-light leading-relaxed text-brand-light mb-10 max-w-md">
+                    Более пяти лет работаю с архитектурной 3D-графикой, от точной геометрии до выразительного финального кадра. Создаю фотореалистичные визуализации и модели АГР, соединяя художественный взгляд, техническую точность и внимание к деталям.
+                </p>
+<div class="space-y-4">
+<h3 class="text-xs tracking-[0.15em] font-bold uppercase text-brand-gray">С чем работаю</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 text-xs font-semibold uppercase tracking-widest border border-white/20 bg-white/5 text-white">3DS MAX</span>
+<span class="px-3 py-1.5 text-xs font-semibold uppercase tracking-widest border border-white/20 bg-white/5 text-white">CORONA</span>
+<span class="px-3 py-1.5 text-xs font-semibold uppercase tracking-widest border border-white/20 bg-white/5 text-white">PHOTOSHOP</span>
+<span class="px-3 py-1.5 text-xs font-semibold uppercase tracking-widest border border-white/20 bg-white/5 text-white">BLENDER</span>
+<span class="px-3 py-1.5 text-xs font-semibold uppercase tracking-widest border border-white/20 bg-white/5 text-white">НПМ / ВПМ</span>
+<span class="px-3 py-1.5 text-xs font-semibold uppercase tracking-widest border border-white/20 bg-white/5 text-white">UV / PBR</span>
+</div>
+</div>
+</div>
+<div class="reveal-item active" style="transition-delay: 200ms;">
+<h3 class="text-xs tracking-[0.15em] font-bold uppercase text-brand-gray mb-4">Давайте познакомимся</h3>
+<p class="portfolio-contact-intro">Нужна архитектурная визуализация или 3D-модель для АГР? Расскажите о вашем проекте.</p>
+<div class="flex flex-col gap-3">
+<a class="w-full flex items-center justify-between bg-brand-white text-brand-black px-6 py-4 md:py-5 font-bold uppercase tracking-widest text-sm hover:bg-gray-200 transition-colors group" href="https://t.me/laimain" target="_blank">
+<span class="flex items-center gap-3">
+<i class="fa-brands fa-telegram text-xl"></i> Написать мне
+                        </span>
+<i class="fa-solid fa-arrow-right transform group-hover:translate-x-2 transition-transform"></i>
+</a>
+<a class="w-full flex items-center justify-between border border-white/20 text-brand-white px-6 py-4 md:py-5 font-bold uppercase tracking-widest text-sm hover:border-white hover:bg-white/5 transition-colors group" href="tel:+79109118681">
+<span class="flex items-center gap-3">
+<i class="fa-solid fa-phone text-lg"></i> +7 (910) 911-86-81
+                        </span>
+<span class="text-xs opacity-50 group-hover:opacity-100 transition-opacity">ПОЗВОНИТЬ</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- ========================================== -->
+<!-- ПРАВАЯ КОЛОНКА: ГАЛЕРЕЯ                    -->
+<!-- ========================================== -->
+<section class="lg:col-span-7 bg-[#0a0a0a] p-4 md:p-8 lg:p-12 lg:h-screen lg:overflow-y-auto no-scrollbar" id="scroll-container">
+
+<div id="viz-panel" role="tabpanel" aria-labelledby="viz-tab" class="portfolio-panel flex flex-col gap-12 lg:gap-24 pt-4 lg:pt-0 pb-20">
+<!-- Project 01 (Обновлен с вашими рендерами) -->
+<article class="reveal-item active w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6">
+<div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">01 · Екатеринбург</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Астон.Движение</h3>
+</div>
+
+</div>
+
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="Жилые башни и кабриолет днём" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-0" loading="eager" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)" fetchpriority="high"/>
+<img alt="Жилые башни и кабриолет вечером" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-1" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+</article>
+<article class="reveal-item active w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6">
+<div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">02 · ОАЭ, Рас-эль-Хайма</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">ÉPURE</h3>
+</div>
+
+</div>
+
+
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="ÉPURE · Арт центр пленер" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-38" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="ÉPURE · Арт центр пленер" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-39" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="ÉPURE · Артц центр прогулка" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-40" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="ÉPURE · Артц центр прогулка" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-41" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+</article>
+<article class="reveal-item active w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6">
+<div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">03 · ОАЭ, Абу-Даби, остров Саадият</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">RIVAGE SAADIYAT</h3>
+</div>
+
+</div>
+
+
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="RIVAGE SAADIYAT · Жилой комплекс общий" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-42" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="RIVAGE SAADIYAT · Жилой комплекс общий" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-43" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="RIVAGE SAADIYAT · Жилой комплекс входная площадь" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-44" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="RIVAGE SAADIYAT · Жилой комплекс входная площадь" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-45" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+</article>
+<article class="reveal-item active w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6">
+<div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">04 · Каламата · Греция</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">OLEA</h3>
+</div>
+
+</div>
+
+
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="OLEA · Коттеджный посёлок, терраса" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-48" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="OLEA · Коттеджный посёлок, терраса" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-49" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="OLEA · Коттеджный посёлок, главный фасад" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-46" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="OLEA · Коттеджный посёлок, главный фасад" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-47" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+</article>
+<article class="reveal-item active w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6">
+<div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">05 · Крым</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Приятное свидание ИЖС</h3>
+</div>
+
+</div>
+
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="Частный дом и сад днём" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-2" loading="eager" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="Частный дом и сад вечером" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-3" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="Частный дом с террасой днём" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-4" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="Частный дом с террасой вечером" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-5" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+</article>
+<article class="reveal-item w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6"><div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">06 · Анапа</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Резиденции А45</h3>
+</div></div>
+
+<div class="render-container a45-day-night relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="Резиденции А45 — балкон у моря, день" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-6" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="Резиденции А45 — балкон у моря, ночь" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-7" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+</article>
+<article class="reveal-item w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6">
+<div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">07 · Казань</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Анис</h3>
+</div>
+
+</div>
+
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] cursor-pointer">
+<!-- Дневной рендер -->
+<img alt="Day Render" class="day-image absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0" id="loading-image-10" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<!-- Ночной рендер -->
+<img alt="Night Render" class="night-img absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 bg-black z-10 opacity-0 pointer-events-none" id="loading-image-11" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+</article>
+<article class="reveal-item w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6">
+<div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">08 · Владивосток</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Порт Мэй</h3>
+</div>
+
+</div>
+
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] cursor-pointer">
+<img alt="Day Render" class="day-image absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0" id="loading-image-12" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="Night Render" class="night-img absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 bg-black z-10 opacity-0 pointer-events-none" id="loading-image-13" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+</article>
+<article class="reveal-item w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6">
+<div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">09 · Севастополь</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Доброгород</h3>
+</div>
+
+</div>
+
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] cursor-pointer">
+<img alt="Day Render" class="day-image absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0" id="loading-image-14" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="Night Render" class="night-img absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 bg-black z-10 opacity-0 pointer-events-none" id="loading-image-15" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+<div class="render-container a45-day-night relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="Доброгород (Севастополь), день" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-16" loading="eager" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)" fetchpriority="high"/>
+<img alt="Доброгород (Севастополь), ночь" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-17" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+</article>
+<article class="reveal-item w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6">
+<div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">10 · Крым</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Листория</h3>
+</div>
+
+</div>
+
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] cursor-pointer">
+<img alt="Day Render" class="day-image absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0" id="loading-image-18" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="Night Render" class="night-img absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 bg-black z-10 opacity-0 pointer-events-none" id="loading-image-19" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="Жилой двор и терраса днём" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-20" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="Жилой двор и терраса вечером" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-21" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="Детская площадка жилого комплекса днём" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-22" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="Детская площадка жилого комплекса вечером" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-23" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true" data-render="listoria-sports">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative">
+<img alt="Листория (Крым), спортивная площадка, день" class="absolute inset-0 w-full h-full object-contain lg:object-cover day-image transition-all duration-700 z-0" id="loading-image-24" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="Листория (Крым), спортивная площадка, ночь" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-25" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+</article>
+<article class="reveal-item w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6">
+<div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">11 · Санкт-Петербург</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Солар Парк</h3>
+</div>
+
+</div>
+
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="Day Render" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-26" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="Night Render" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-27" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+</article>
+<article class="reveal-item w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6">
+<div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">12 · Санкт-Петербург</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Окла</h3>
+</div>
+
+</div>
+
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="Детский сад и двор днём" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-28" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="Детский сад и двор вечером" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-29" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+</article>
+<article class="reveal-item w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6">
+<div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">13 · Ростов-на-Дону</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Придонье</h3>
+</div>
+
+</div>
+
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="Скейт-парк в жилом квартале днём" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-30" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="Скейт-парк в жилом квартале вечером" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-31" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+</article>
+<article class="reveal-item w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6">
+<div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">14 · Санкт-Петербург</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Расцветай в Янино</h3>
+</div>
+
+</div>
+
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="Жилой комплекс днём" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-32" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="Жилой комплекс вечером" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-33" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+<div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="Жилой квартал с высоты днём" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-34" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+<img alt="Жилой квартал с высоты вечером" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-35" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+</article>
+
+<article class="reveal-item w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6"><div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">15 · Санкт-Петербург</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Автово</h3>
+</div></div>
+
+<div class="render-container a45-day-night relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden" aria-busy="true">
+<div class="render-loading" role="status" aria-label="Загрузка изображения"><span class="render-loading-ring" aria-hidden="true"></span></div>
+<div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10" onclick="event.stopPropagation()">
+<span class="text-[10px] uppercase tracking-widest font-bold text-white day-label transition-colors">День</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer toggle-night" type="checkbox"/>
+<div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white/40"></div>
+</label>
+<span class="text-[10px] uppercase tracking-widest font-bold text-white/40 night-label transition-colors">Ночь</span>
+</div>
+<div class="w-full h-full relative transition-transform duration-[1.2s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
+<img alt="Автово (Санкт-Петербург), день" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 day-image" id="loading-image-36" loading="eager" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)" fetchpriority="high"/>
+<img alt="Автово (Санкт-Петербург), ночь" class="absolute inset-0 w-full h-full object-contain lg:object-cover transition-all duration-700 z-0 night-img opacity-0" id="loading-image-37" loading="lazy" decoding="async" onload="portfolioImageLoaded(this)" onerror="portfolioImageFailed(this)"/>
+</div>
+</div>
+</article>
+<header class="extended-portfolio-heading reveal-item w-full"><h2>3D Туры</h2></header>
+<article class="reveal-item active w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6"><div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">13 · Крым · 360°</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white">Прибрежный дом</h3>
+</div></div>
+
+<div id="portfolio-panorama-coastal-0" class="portfolio-panorama" data-panorama-source="panorama-data-coastal-0" aria-label="Прибрежный дом (Крым), панорама 360 градусов">
+<canvas tabindex="0" aria-label="Вращайте панораму мышью или пальцем. Стрелки для поворота, плюс и минус для масштаба."></canvas>
+<div class="panorama-status" role="status">Загрузка панорамы…</div>
+<div class="panorama-hint">360° · Потяните, чтобы осмотреться</div>
+<div class="panorama-controls"><button type="button" data-pano="in" aria-label="Приблизить">+</button><button type="button" data-pano="out" aria-label="Отдалить">−</button><button type="button" data-pano="reset" aria-label="Начальный вид">↺</button><button type="button" data-pano="full" aria-label="Полный экран">⛶</button></div>
+</div>
+<div id="portfolio-panorama-coastal-1" class="portfolio-panorama" data-panorama-source="panorama-data-coastal-1" aria-label="Прибрежный дом (Крым), панорама 360 градусов">
+<canvas tabindex="0" aria-label="Вращайте панораму мышью или пальцем. Стрелки для поворота, плюс и минус для масштаба."></canvas>
+<div class="panorama-status" role="status">Загрузка панорамы…</div>
+<div class="panorama-hint">360° · Потяните, чтобы осмотреться</div>
+<div class="panorama-controls"><button type="button" data-pano="in" aria-label="Приблизить">+</button><button type="button" data-pano="out" aria-label="Отдалить">−</button><button type="button" data-pano="reset" aria-label="Начальный вид">↺</button><button type="button" data-pano="full" aria-label="Полный экран">⛶</button></div>
+</div>
+</article>
+<article class="reveal-item active w-full flex flex-col group project-group">
+<div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6"><div>
+<span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">14 · Ростов-на-Дону · 360°</span>
+<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white">Придонье</h3>
+</div></div>
+
+<div id="portfolio-panorama" class="portfolio-panorama" data-panorama-source="panorama-data" aria-label="Придонье (Ростов-на-Дону), панорама 360 градусов">
+<canvas tabindex="0" aria-label="Вращайте панораму мышью или пальцем. Стрелки для поворота, плюс и минус для масштаба."></canvas>
+<div class="panorama-status" role="status">Загрузка панорамы…</div>
+<div class="panorama-hint">360° · Потяните, чтобы осмотреться</div>
+<div class="panorama-controls"><button type="button" data-pano="in" aria-label="Приблизить">+</button><button type="button" data-pano="out" aria-label="Отдалить">−</button><button type="button" data-pano="reset" aria-label="Начальный вид">↺</button><button type="button" data-pano="full" aria-label="Полный экран">⛶</button></div>
+</div>
+<div id="portfolio-panorama-skate" class="portfolio-panorama" data-panorama-source="panorama-data-skate" aria-label="Придонье (Ростов-на-Дону), панорама 360 градусов">
+<canvas tabindex="0" aria-label="Вращайте панораму мышью или пальцем. Стрелки для поворота, плюс и минус для масштаба."></canvas>
+<div class="panorama-status" role="status">Загрузка панорамы…</div>
+<div class="panorama-hint">360° · Потяните, чтобы осмотреться</div>
+<div class="panorama-controls"><button type="button" data-pano="in" aria-label="Приблизить">+</button><button type="button" data-pano="out" aria-label="Отдалить">−</button><button type="button" data-pano="reset" aria-label="Начальный вид">↺</button><button type="button" data-pano="full" aria-label="Полный экран">⛶</button></div>
+</div>
+<div id="portfolio-panorama-facade" class="portfolio-panorama" data-panorama-source="panorama-data-facade" aria-label="Придонье (Ростов-на-Дону), панорама 360 градусов">
+<canvas tabindex="0" aria-label="Вращайте панораму мышью или пальцем. Стрелки для поворота, плюс и минус для масштаба."></canvas>
+<div class="panorama-status" role="status">Загрузка панорамы…</div>
+<div class="panorama-hint">360° · Потяните, чтобы осмотреться</div>
+<div class="panorama-controls"><button type="button" data-pano="in" aria-label="Приблизить">+</button><button type="button" data-pano="out" aria-label="Отдалить">−</button><button type="button" data-pano="reset" aria-label="Начальный вид">↺</button><button type="button" data-pano="full" aria-label="Полный экран">⛶</button></div>
+</div>
+</article>
+
+<!-- Bottom Marker -->
+<div class="portfolio-closing text-center border-t border-white/10">
+<h4 class="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white mb-6">Давайте обсудим ваш проект</h4>
+<p class="text-brand-gray text-sm md:text-base font-light mb-8 max-w-md mx-auto">
+                        Свяжитесь со мной, если ищете визуализатора в команду или на отдельную задачу.
+                    </p>
+
+
+<a class="inline-block border border-white/30 text-white px-8 py-3 uppercase tracking-widest text-xs font-bold hover:bg-white hover:text-black transition-colors" href="#" onclick="scrollToTop(event)">
+                        Наверх <i class="fa-solid fa-arrow-up ml-2"></i>
+</a>
+</div>
+</div>
+<div id="agr-panel" role="tabpanel" aria-labelledby="agr-tab" class="portfolio-panel flex flex-col gap-12 lg:gap-24 pt-4 lg:pt-0 pb-20" hidden><article class="reveal-item active w-full flex flex-col group project-group" data-project="39"><div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6"><div><span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">01 · 360° · ДЕМО</span><h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Sixty5</h3></div></div><div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden card-frame" data-view="viewer/"><div class="render-loading" role="status" aria-label="Загрузка модели"><span class="render-loading-ring" aria-hidden="true"></span></div></div></article><article class="reveal-item active w-full flex flex-col group project-group" data-project="40"><div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6"><div><span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">02 · 360° · ДЕМО</span><h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">The Current</h3></div></div><div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden card-frame" data-view="viewer/"><div class="render-loading" role="status" aria-label="Загрузка модели"><span class="render-loading-ring" aria-hidden="true"></span></div></div></article><article class="reveal-item active w-full flex flex-col group project-group" data-project="1"><div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6"><div><span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">03 · ВПМ</span><h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Marlo Court</h3></div></div><div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden card-frame" data-view="viewer/"><div class="render-loading" role="status" aria-label="Загрузка модели"><span class="render-loading-ring" aria-hidden="true"></span></div></div></article><article class="reveal-item active w-full flex flex-col group project-group" data-project="2"><div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6"><div><span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">04 · ВПМ</span><h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Courtyard House</h3></div></div><div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden card-frame" data-view="viewer/"><div class="render-loading" role="status" aria-label="Загрузка модели"><span class="render-loading-ring" aria-hidden="true"></span></div></div></article><article class="reveal-item active w-full flex flex-col group project-group" data-project="10"><div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6"><div><span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">05 · ВПМ</span><h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Nordic Residence</h3></div></div><div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden card-frame" data-view="viewer/"><div class="render-loading" role="status" aria-label="Загрузка модели"><span class="render-loading-ring" aria-hidden="true"></span></div></div></article><article class="reveal-item active w-full flex flex-col group project-group" data-project="26"><div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6"><div><span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">06 · ВПМ</span><h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Randolph Residence</h3></div></div><div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden card-frame" data-view="viewer/"><div class="render-loading" role="status" aria-label="Загрузка модели"><span class="render-loading-ring" aria-hidden="true"></span></div></div></article><article class="reveal-item active w-full flex flex-col group project-group" data-project="27"><div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6"><div><span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">07 · ВПМ</span><h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Colladay Residence</h3></div></div><div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden card-frame" data-view="viewer/"><div class="render-loading" role="status" aria-label="Загрузка модели"><span class="render-loading-ring" aria-hidden="true"></span></div></div></article><article class="reveal-item active w-full flex flex-col group project-group" data-project="28"><div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6"><div><span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">08 · ВПМ</span><h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Vienna ZDB</h3></div></div><div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden card-frame" data-view="viewer/"><div class="render-loading" role="status" aria-label="Загрузка модели"><span class="render-loading-ring" aria-hidden="true"></span></div></div></article><article class="reveal-item active w-full flex flex-col group project-group" data-project="32"><div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6"><div><span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">09 · ВПМ</span><h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">TUM Study Center</h3></div></div><div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden card-frame" data-view="viewer/"><div class="render-loading" role="status" aria-label="Загрузка модели"><span class="render-loading-ring" aria-hidden="true"></span></div></div></article><article class="reveal-item active w-full flex flex-col group project-group" data-project="35"><div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6"><div><span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">10 · ВПМ</span><h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">American Extended Farmhouse</h3></div></div><div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden card-frame" data-view="viewer/"><div class="render-loading" role="status" aria-label="Загрузка модели"><span class="render-loading-ring" aria-hidden="true"></span></div></div></article><article class="reveal-item active w-full flex flex-col group project-group" data-project="36"><div class="flex justify-between items-end border-b border-white/10 pb-4 mb-6"><div><span class="text-brand-gray text-xs font-bold tracking-[0.2em] uppercase mb-1 block">11 · ВПМ</span><h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter text-brand-white group-hover:text-gray-300 transition-colors">Southern Farmhouse</h3></div></div><div class="render-container relative w-full h-[50vh] md:h-[70vh] bg-brand-dark overflow-hidden card-frame" data-view="viewer/"><div class="render-loading" role="status" aria-label="Загрузка модели"><span class="render-loading-ring" aria-hidden="true"></span></div></div></article></div></section>
+</main>
+<script>
+        portfolioObserve();
+
+        // Плавная прокрутка наверх
+        function scrollToTop(e) {
+            e.preventDefault();
+            const scrollContainer = document.getElementById('scroll-container');
+            if (scrollContainer) {
+                scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Observe stationary section wrappers so translateY does not delay reveal.
+        document.addEventListener('DOMContentLoaded', () => {
+            const gallery = document.getElementById('scroll-container');
+            const desktop = window.matchMedia('(min-width: 1024px)');
+            const targets = [];
+            document.querySelectorAll('.reveal-item:not(.active)').forEach(el => {
+                const trigger = document.createElement('div');
+                trigger.className = 'reveal-trigger';
+                el.before(trigger);
+                trigger.appendChild(el);
+                targets.push({ trigger, el });
+            });
+            let observer;
+            function observeVisibleStarts() {
+                if (observer) observer.disconnect();
+                const pending = targets.filter(({ el }) => !el.classList.contains('active'));
+                if (!('IntersectionObserver' in window)) {
+                    pending.forEach(({ el }) => el.classList.add('active'));
+                    return;
+                }
+                observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && entry.intersectionRect.height > 0) {
+                            entry.target.firstElementChild.classList.add('active');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    root: desktop.matches ? gallery : null,
+                    rootMargin: '0px',
+                    threshold: 0
+                });
+                pending.forEach(({ trigger }) => observer.observe(trigger));
+            }
+            // Paint the hidden state first, then reveal every section already in view.
+            requestAnimationFrame(() => requestAnimationFrame(observeVisibleStarts));
+            desktop.addEventListener('change', observeVisibleStarts);
+        });
+    </script>
+<script type="text/plain" id="panorama-data">https://laimain.github.io/portfolio1/assets/embedded/panorama-data.webp</script>
+
+<script type="text/plain" id="panorama-data-skate">https://laimain.github.io/portfolio1/assets/embedded/panorama-data-skate.webp</script>
+<script type="text/plain" id="panorama-data-facade">https://laimain.github.io/portfolio1/assets/embedded/panorama-data-facade.webp</script>
+<script type="text/plain" id="panorama-data-coastal-0">https://laimain.github.io/portfolio1/assets/embedded/panorama-data-coastal-0.jpg</script>
+<script type="text/plain" id="panorama-data-coastal-1">https://laimain.github.io/portfolio1/assets/embedded/panorama-data-coastal-1.jpg</script>
+<script>document.querySelectorAll('.portfolio-panorama').forEach(host=>{
+ const initialize=()=>{
+ const canvas=host.querySelector('canvas'),status=host.querySelector('.panorama-status');
+ const gl=canvas.getContext('webgl',{alpha:false,antialias:false});
+ if(!gl){status.textContent='Просмотр 360° недоступен в этом браузере';return;}
+ function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+ const p=gl.createProgram();
+ gl.attachShader(p,shader(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}'));
+ gl.attachShader(p,shader(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D tex;uniform float aspect,fov,yaw,pitch;void main(){vec3 d=normalize(vec3(v.x*aspect*tan(fov*.5),v.y*tan(fov*.5),1.));float c=cos(pitch),s=sin(pitch);d=vec3(d.x,d.y*c+d.z*s,-d.y*s+d.z*c);c=cos(yaw);s=sin(yaw);d=vec3(d.x*c+d.z*s,d.y,-d.x*s+d.z*c);vec2 uv=vec2(fract(atan(d.x,d.z)/6.28318530718+.5),.5-asin(clamp(d.y,-1.,1.))/3.14159265359);gl_FragColor=texture2D(tex,uv);}`));
+ gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));gl.useProgram(p);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+ const u={};for(const k of ['aspect','fov','yaw','pitch'])u[k]=gl.getUniformLocation(p,k);
+ let yaw=0,pitch=0,fov=75,ready=false;
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ function draw(){if(!ready)return;const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*d),h=Math.round(r.height*d);if(!w||!h)return;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.uniform1f(u.aspect,w/h);gl.uniform1f(u.fov,fov*Math.PI/180);gl.uniform1f(u.yaw,yaw);gl.uniform1f(u.pitch,pitch);gl.drawArrays(gl.TRIANGLES,0,6);}
+ const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);ready=true;status.hidden=true;host.classList.add('panorama-ready');draw();};img.onerror=()=>status.textContent='Не удалось открыть панораму';
+ const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){img.src=document.getElementById(host.dataset.panoramaSource).textContent.trim();observer.disconnect();}},{rootMargin:'300px'});observer.observe(host);
+ const touchMode=document.createElement('button');
+ touchMode.type='button';touchMode.className='panorama-touch-mode';touchMode.textContent='Вращать 360°';touchMode.setAttribute('aria-pressed','false');host.appendChild(touchMode);
+ touchMode.addEventListener('click',()=>{
+   const active=host.classList.toggle('panorama-interactive');
+   touchMode.textContent=active?'×':'Вращать 360°';
+   touchMode.setAttribute('aria-label',active?'Закрыть просмотр 360°':'Вращать 360°');
+   touchMode.setAttribute('aria-pressed',String(active));
+   pointers.clear();distance=0;canvas.classList.remove('dragging');
+ });
+ const pointers=new Map();let distance=0;
+ canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!host.classList.contains('panorama-interactive'))return;canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});distance=0;canvas.classList.add('dragging');});
+ canvas.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&!host.classList.contains('panorama-interactive'))return;const old=pointers.get(e.pointerId);if(!old)return;const dx=e.clientX-old.x,dy=e.clientY-old.y;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const [a,b]=[...pointers.values()],n=Math.hypot(a.x-b.x,a.y-b.y);if(distance)fov=clamp(fov*distance/n,35,100);distance=n;}else{yaw-=dx*.0035;pitch=clamp(pitch+dy*.0035,-1.45,1.45);}draw();});
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,e=>{pointers.delete(e.pointerId);distance=0;if(!pointers.size)canvas.classList.remove('dragging');});
+ canvas.addEventListener('wheel',e=>{if(document.activeElement!==canvas)return;e.preventDefault();fov=clamp(fov+e.deltaY*.035,35,100);draw();},{passive:false});
+ canvas.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','0'].includes(e.key))return;e.preventDefault();if(e.key==='ArrowLeft')yaw-=.1;if(e.key==='ArrowRight')yaw+=.1;if(e.key==='ArrowUp')pitch=clamp(pitch+.1,-1.45,1.45);if(e.key==='ArrowDown')pitch=clamp(pitch-.1,-1.45,1.45);if(['+','='].includes(e.key))fov=clamp(fov-5,35,100);if(e.key==='-')fov=clamp(fov+5,35,100);if(e.key==='0'){yaw=pitch=0;fov=75;}draw();});
+ host.querySelectorAll('[data-pano]').forEach(button=>button.addEventListener('click',async()=>{const action=button.dataset.pano;if(action==='in')fov=clamp(fov-10,35,100);if(action==='out')fov=clamp(fov+10,35,100);if(action==='reset'){yaw=pitch=0;fov=75;}if(action==='full'){try{if(document.fullscreenElement)await document.exitFullscreen();else if(host.requestFullscreen)await host.requestFullscreen();else host.classList.toggle('panorama-expanded');}catch{host.classList.toggle('panorama-expanded');}}draw();}));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){host.classList.remove('panorama-expanded');draw();}});new ResizeObserver(draw).observe(host);document.addEventListener('fullscreenchange',draw);
+ };
+ if(!('IntersectionObserver' in window)){initialize();return;}
+ const activation=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){activation.disconnect();initialize();}
+ },{rootMargin:'300px'});
+ activation.observe(host);
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/plain" id="loading-data-0">https://laimain.github.io/portfolio1/assets/embedded/loading-data-0.jpg</script><script>portfolioRegister(0);</script>
+<script type="text/plain" id="loading-data-1">https://laimain.github.io/portfolio1/assets/embedded/loading-data-1.jpg</script><script>portfolioRegister(1);</script>
+<script type="text/plain" id="loading-data-38">https://laimain.github.io/portfolio1/assets/embedded/loading-data-38.jpg</script><script>portfolioRegister(38);</script>
+<script type="text/plain" id="loading-data-39">https://laimain.github.io/portfolio1/assets/embedded/loading-data-39.jpg</script><script>portfolioRegister(39);</script>
+<script type="text/plain" id="loading-data-40">https://laimain.github.io/portfolio1/assets/embedded/loading-data-40.jpg</script><script>portfolioRegister(40);</script>
+<script type="text/plain" id="loading-data-41">https://laimain.github.io/portfolio1/assets/embedded/loading-data-41.jpg</script><script>portfolioRegister(41);</script>
+<script type="text/plain" id="loading-data-42">https://laimain.github.io/portfolio1/assets/embedded/loading-data-42.jpg</script><script>portfolioRegister(42);</script>
+<script type="text/plain" id="loading-data-43">https://laimain.github.io/portfolio1/assets/embedded/loading-data-43.jpg</script><script>portfolioRegister(43);</script>
+<script type="text/plain" id="loading-data-44">https://laimain.github.io/portfolio1/assets/embedded/loading-data-44.jpg</script><script>portfolioRegister(44);</script>
+<script type="text/plain" id="loading-data-45">https://laimain.github.io/portfolio1/assets/embedded/loading-data-45.jpg</script><script>portfolioRegister(45);</script>
+<script type="text/plain" id="loading-data-2">https://laimain.github.io/portfolio1/assets/embedded/loading-data-2.jpg</script><script>portfolioRegister(2);</script>
+<script type="text/plain" id="loading-data-3">https://laimain.github.io/portfolio1/assets/embedded/loading-data-3.jpg</script><script>portfolioRegister(3);</script>
+<script type="text/plain" id="loading-data-4">https://laimain.github.io/portfolio1/assets/embedded/loading-data-4.jpg</script><script>portfolioRegister(4);</script>
+<script type="text/plain" id="loading-data-5">https://laimain.github.io/portfolio1/assets/embedded/loading-data-5.jpg</script><script>portfolioRegister(5);</script>
+<script type="text/plain" id="loading-data-6">https://laimain.github.io/portfolio1/assets/embedded/loading-data-6.webp</script><script>portfolioRegister(6);</script>
+<script type="text/plain" id="loading-data-7">https://laimain.github.io/portfolio1/assets/embedded/loading-data-7.jpg</script><script>portfolioRegister(7);</script>
+
+
+<script type="text/plain" id="loading-data-10">https://laimain.github.io/portfolio1/assets/embedded/loading-data-10.jpg</script><script>portfolioRegister(10);</script>
+<script type="text/plain" id="loading-data-11">https://laimain.github.io/portfolio1/assets/embedded/loading-data-11.jpg</script><script>portfolioRegister(11);</script>
+<script type="text/plain" id="loading-data-12">https://laimain.github.io/portfolio1/assets/embedded/loading-data-12.jpg</script><script>portfolioRegister(12);</script>
+<script type="text/plain" id="loading-data-13">https://laimain.github.io/portfolio1/assets/embedded/loading-data-13.jpg</script><script>portfolioRegister(13);</script>
+<script type="text/plain" id="loading-data-14">https://laimain.github.io/portfolio1/assets/embedded/loading-data-14.jpg</script><script>portfolioRegister(14);</script>
+<script type="text/plain" id="loading-data-15">https://laimain.github.io/portfolio1/assets/embedded/loading-data-15.png</script><script>portfolioRegister(15);</script>
+<script type="text/plain" id="loading-data-16">https://laimain.github.io/portfolio1/assets/embedded/loading-data-16.jpg</script><script>portfolioRegister(16);</script>
+<script type="text/plain" id="loading-data-17">https://laimain.github.io/portfolio1/assets/embedded/loading-data-17.jpg</script><script>portfolioRegister(17);</script>
+<script type="text/plain" id="loading-data-18">https://laimain.github.io/portfolio1/assets/embedded/loading-data-18.jpg</script><script>portfolioRegister(18);</script>
+<script type="text/plain" id="loading-data-19">https://laimain.github.io/portfolio1/assets/embedded/loading-data-19.jpg</script><script>portfolioRegister(19);</script>
+<script type="text/plain" id="loading-data-20">https://laimain.github.io/portfolio1/assets/embedded/loading-data-20.jpg</script><script>portfolioRegister(20);</script>
+<script type="text/plain" id="loading-data-21">https://laimain.github.io/portfolio1/assets/embedded/loading-data-21.jpg</script><script>portfolioRegister(21);</script>
+<script type="text/plain" id="loading-data-22">https://laimain.github.io/portfolio1/assets/embedded/loading-data-22.jpg</script><script>portfolioRegister(22);</script>
+<script type="text/plain" id="loading-data-23">https://laimain.github.io/portfolio1/assets/embedded/loading-data-23.jpg</script><script>portfolioRegister(23);</script>
+<script type="text/plain" id="loading-data-24">https://laimain.github.io/portfolio1/assets/embedded/loading-data-24.jpg</script><script>portfolioRegister(24);</script>
+<script type="text/plain" id="loading-data-25">https://laimain.github.io/portfolio1/assets/embedded/loading-data-25.webp</script><script>portfolioRegister(25);</script>
+<script type="text/plain" id="loading-data-26">https://laimain.github.io/portfolio1/assets/embedded/loading-data-26.jpg</script><script>portfolioRegister(26);</script>
+<script type="text/plain" id="loading-data-27">https://laimain.github.io/portfolio1/assets/embedded/loading-data-27.jpg</script><script>portfolioRegister(27);</script>
+<script type="text/plain" id="loading-data-28">https://laimain.github.io/portfolio1/assets/embedded/loading-data-28.jpg</script><script>portfolioRegister(28);</script>
+<script type="text/plain" id="loading-data-29">https://laimain.github.io/portfolio1/assets/embedded/loading-data-29.jpg</script><script>portfolioRegister(29);</script>
+<script type="text/plain" id="loading-data-30">https://laimain.github.io/portfolio1/assets/embedded/loading-data-30.jpg</script><script>portfolioRegister(30);</script>
+<script type="text/plain" id="loading-data-31">https://laimain.github.io/portfolio1/assets/embedded/loading-data-31.jpg</script><script>portfolioRegister(31);</script>
+<script type="text/plain" id="loading-data-32">https://laimain.github.io/portfolio1/assets/embedded/loading-data-32.jpg</script><script>portfolioRegister(32);</script>
+<script type="text/plain" id="loading-data-33">https://laimain.github.io/portfolio1/assets/embedded/loading-data-33.jpg</script><script>portfolioRegister(33);</script>
+<script type="text/plain" id="loading-data-34">https://laimain.github.io/portfolio1/assets/embedded/loading-data-34.jpg</script><script>portfolioRegister(34);</script>
+<script type="text/plain" id="loading-data-35">https://laimain.github.io/portfolio1/assets/embedded/loading-data-35.jpg</script><script>portfolioRegister(35);</script>
+<script type="text/plain" id="loading-data-36">https://laimain.github.io/portfolio1/assets/embedded/loading-data-36.webp</script><script>portfolioRegister(36);</script>
+<script type="text/plain" id="loading-data-37">https://laimain.github.io/portfolio1/assets/embedded/loading-data-37.webp</script><script>portfolioRegister(37);</script>
+<script type="text/plain" id="loading-data-46">https://laimain.github.io/portfolio1/assets/olea/front-day.png</script><script>portfolioRegister(46);</script>
+<script type="text/plain" id="loading-data-47">https://laimain.github.io/portfolio1/assets/olea/front-night-original.png</script><script>portfolioRegister(47);</script>
+<script type="text/plain" id="loading-data-48">https://laimain.github.io/portfolio1/assets/olea/terrace-day.png</script><script>portfolioRegister(48);</script>
+<script type="text/plain" id="loading-data-49">https://laimain.github.io/portfolio1/assets/olea/terrace-night.png</script><script>portfolioRegister(49);</script>
+<script id="render-image-interaction-controller">
+document.querySelectorAll('.render-container img').forEach(image=>{image.draggable=false;});
+document.addEventListener('contextmenu',event=>{
+ if(event.target instanceof Element && event.target.closest('.portfolio-panorama canvas'))event.preventDefault();
+});
+document.addEventListener('dragstart',event=>{
+ if(event.target instanceof Element && event.target.closest('.render-container img,.portfolio-panorama canvas'))event.preventDefault();
+});
+</script>
+<template id="agr-viewer-template"><div class="hero-stage" data-control="stage">
+<model-viewer data-control="viewer" alt="Marlo Court: архитектурная модель ВПМ" camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" shadow-softness="0.9" exposure="1.1" environment-image="neutral" camera-orbit="139deg 78deg 64m" field-of-view="30deg" min-field-of-view="30deg" max-field-of-view="30deg" min-camera-orbit="auto 0.1deg 38m" max-camera-orbit="auto 179.9deg 96m" loading="eager" reveal="auto"></model-viewer>
+<div class="stage-status" data-control="stageStatus" role="status"><span class="render-loading-ring" aria-hidden="true"></span><span data-control="loadText">Загрузка модели</span></div>
+<div class="viewport-controls"><button data-control="zoomIn" title="Приблизить" aria-label="Приблизить" disabled>+</button><button data-control="zoomOut" title="Отдалить" aria-label="Отдалить" disabled>−</button><button data-control="resetView" title="Сброс ракурса" aria-label="Сброс ракурса" disabled>↺</button><button data-control="fullView" title="На весь экран" aria-label="На весь экран" disabled>⛶</button></div>
+</div></template><script type="module" src="vendor/model-viewer-v42.min.js"></script><script src="viewer/assets-config-v41.js"></script><script src="cases-config-v49.js"></script><script src="gallery-viewer-v44.js"></script><script src="combined-v43.js"></script><script type="application/json" id="source-license-metadata">[{"project": "Sixty5", "source": "Архитектура Diederendirrix: https://www.diederendirrix.nl/en/projecten/sixty5/. Исходная BIM-модель С. Дюльгер / Stam + De Koning Bouw, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Источник buildingSMART SDK-S1. Это 360° презентационная адаптация выбранной наружной геометрии, не полный комплект ВПМ и не официальное согласование. 597 077 исходных треугольников, полномасштабный оригинал отдельно; часть внутренних и элементов без внешнего признака исключена из демонстрационного объёма. Тёплый бетон и зелёные оконные профили по описанию архитектора.", "presentation": "В 32 версии возвращены 192 188 треугольников исходных архитектурных интерьеров, сохранены ранее выбранные исходные поверхности. Освещение и оптика стекла презентационные. В версии 34 отображение исправлено: удалено 9296 подтверждённых покрытых/дублированных граней; 10016 граней с близким совпадением глубины получили локальный depth bias без изменения вершин. Исходная версия отдельно сохранена.", "reflection_runtime": "V41: более мягкий динамический слой с 4,5% фронтального отражения (до 12% при скользящем угле); наружное балконное стекло Nordic ещё слабее. CC0-панорама упакована в 512px октаэдрическое отображение, один выбор текстуры и без тригонометрии на пиксель. Во время вращения рендерится активная карточка, модели остаются в памяти.", "reflection_preview": {"source": "https://polyhaven.com/a/urban_courtyard_02", "license": "CC0", "usage": "Презентационный динамический слой отражений."}, "interaction_runtime": "V44: возвращены только четыре нижние кнопки камеры (+, −, сброс, полноэкранный режим). Сетка и гизмо отсутствуют; нет покадрового обновления DOM. Модели и очередь загрузки сохранены."}, {"project": "The Current", "source": "Архитектура и исходная BIM-модель OpeningDesign / проектная команда, https://github.com/OpeningDesign/CTR · CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Презентационная отделка исходной геометрии, фиброцементные панели и прозрачность остекления; цвет 102 тонких элементов кровли задан для демонстрации, фактическое покрытие не подтверждено. Исходный проём кровли сохранён. Модель оболочки здания, без объединения отдельных инженерных и планировочных IFC; не официальное согласование. Три исходные вывески скрыты в презентационном режиме, исходная геометрия сохранена.", "presentation": "Остекление и студийный свет настроены для презентации. 660 треугольников условной обстановки в отдельном узле DISPLAY_ONLY_INTERIOR_CURATED, если count больше нуля. Обстановка не часть источника, исключается в режиме сетки; исходные геометрические буферы сохранены. Не официальная ВПМ/согласование. В версии 34 отображение исправлено: удалено 32861 подтверждённых покрытых/дублированных граней; 3437 граней с близким совпадением глубины получили локальный depth bias без изменения вершин. Исходная версия отдельно сохранена. В версии 35 основное стекло приведено к точным нейтральным оптическим параметрам Sixty5. Интенсивность отражений только на прозрачном материале умножена на 2,05; существующее HDR-окружение и общий свет не менялись. V39: при топовой проверке видимые 569,71 м² источника POLYISO давали белую полосу. 166 высоких горизонтальных/наклонных граней получили существующий TPO-подобный презентационный материал и согласованные UV1; все 765365 треугольников, UV0, нормали и вершины дословно сохранены. Физическая мембрана не добавлена, исходник сохранён.", "reflection_environment": {"source": "https://polyhaven.com/a/urban_courtyard_02", "license": "CC0", "usage": "Низкая доля реального HDR окружения смешана с существующим студийным освещением; презентационные отражения, не реальное окружение объекта."}, "reflection_preview": {"source": "https://polyhaven.com/a/residential_garden", "license": "CC0", "usage": "Отдельный зависимый от угла обзора слой отражений для прозрачной презентационной геометрии, с художественной ориентацией панорамы. Геометрия и источники V35 сохранены."}, "reflection_runtime": "V41: более мягкий динамический слой с 4,5% фронтального отражения (до 12% при скользящем угле); наружное балконное стекло Nordic ещё слабее. CC0-панорама упакована в 512px октаэдрическое отображение, один выбор текстуры и без тригонометрии на пиксель. Во время вращения рендерится активная карточка, модели остаются в памяти.", "interaction_runtime": "V44: возвращены только четыре нижние кнопки камеры (+, −, сброс, полноэкранный режим). Сетка и гизмо отсутствуют; нет покадрового обновления DOM. Модели и очередь загрузки сохранены.", "presentation_v49": "Restored exact V47 roof top primitives, all material and texture definitions, and original scene nodes. Presentation-only finish applied to proven exposed OSB/drywall/insulation return strips between original roof planes; 229 original triangles partitioned with source surface positions preserved, real 95.5 mm level step retained. Two same-angle raster tests, 755 unfinished pixels corrected and zero silhouette change.", "web_model_gzip_sha256_v49": "50aa121bf8fd106ecda778ab05e37a6e1aebc19caf9291d6e877b550e7be6cba"}, {"project": "Marlo Court", "source": "Адаптация архитектурной модели Marco Polo, OpeningDesign / LKb Architecture. Исходная модель: https://hub.openingdesign.com/OpeningDesign/Marco_Polo · CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Демонстрационная техническая и презентационная адаптация, не официально принятая модель АГР.", "presentation": "Остекление и студийный свет настроены для презентации. 864 треугольников условной обстановки в отдельном узле DISPLAY_ONLY_INTERIOR_CURATED, если count больше нуля. Обстановка не часть источника, исключается в режиме сетки; исходные геометрические буферы сохранены. Не официальная ВПМ/согласование. В версии 34 отображение исправлено: удалено 12602 подтверждённых покрытых/дублированных граней; 4316 граней с близким совпадением глубины получили локальный depth bias без изменения вершин. Исходная версия отдельно сохранена. В версии 35 основное стекло приведено к точным нейтральным оптическим параметрам Sixty5. Интенсивность отражений только на прозрачном материале умножена на 2,05; существующее HDR-окружение и общий свет не менялись.", "reflection_environment": {"source": "https://polyhaven.com/a/urban_courtyard_02", "license": "CC0", "usage": "Низкая доля реального HDR окружения смешана с существующим студийным освещением; презентационные отражения, не реальное окружение объекта."}, "reflection_runtime": "V41: более мягкий динамический слой с 4,5% фронтального отражения (до 12% при скользящем угле); наружное балконное стекло Nordic ещё слабее. CC0-панорама упакована в 512px октаэдрическое отображение, один выбор текстуры и без тригонометрии на пиксель. Во время вращения рендерится активная карточка, модели остаются в памяти.", "reflection_preview": {"source": "https://polyhaven.com/a/residential_garden", "license": "CC0", "usage": "Презентационный динамический слой отражений."}, "interaction_runtime": "V44: возвращены только четыре нижние кнопки камеры (+, −, сброс, полноэкранный режим). Сетка и гизмо отсутствуют; нет покадрового обновления DOM. Модели и очередь загрузки сохранены."}, {"project": "Courtyard House", "source": "Архитектура и IFC: OpeningDesign и проектная команда, https://github.com/OpeningDesign/Accessory_Dwelling_Unit · CC BY-SA 4.0. Презентационная отделка, подиум и фокус на здании. Соседние контекстные массы отключены в демонстрационном виде; полный исходник сохранён.", "presentation": "Остекление и студийный свет настроены для презентации. 216 треугольников условной обстановки в отдельном узле DISPLAY_ONLY_INTERIOR_CURATED, если count больше нуля. Обстановка не часть источника, исключается в режиме сетки; исходные геометрические буферы сохранены. Не официальная ВПМ/согласование. В версии 34 отображение исправлено: удалено 0 подтверждённых покрытых/дублированных граней; 1123 граней с близким совпадением глубины получили локальный depth bias без изменения вершин. Исходная версия отдельно сохранена. В версии 35 основное стекло приведено к точным нейтральным оптическим параметрам Sixty5. Интенсивность отражений только на прозрачном материале умножена на 2,05; существующее HDR-окружение и общий свет не менялись.", "reflection_environment": {"source": "https://polyhaven.com/a/residential_garden", "license": "CC0", "usage": "Низкая доля реального HDR окружения смешана с существующим студийным освещением; презентационные отражения, не реальное окружение объекта."}, "reflection_runtime": "V41: более мягкий динамический слой с 4,5% фронтального отражения (до 12% при скользящем угле); наружное балконное стекло Nordic ещё слабее. CC0-панорама упакована в 512px октаэдрическое отображение, один выбор текстуры и без тригонометрии на пиксель. Во время вращения рендерится активная карточка, модели остаются в памяти.", "reflection_preview": {"source": "https://polyhaven.com/a/residential_garden", "license": "CC0", "usage": "Презентационный динамический слой отражений."}, "interaction_runtime": "V44: возвращены только четыре нижние кнопки камеры (+, −, сброс, полноэкранный режим). Сетка и гизмо отсутствуют; нет покадрового обновления DOM. Модели и очередь загрузки сохранены."}, {"project": "Nordic Residence", "source": "Источник: Huvila Oy / Nordic Council of Ministers / Nordic Innovation, BIM4LCA timber residence design example (2024). https://www.nordicsustainableconstruction.com/knowledge/2024/august/bim4lca-files · CC BY-SA 4.0. Презентационная настройка стекла, подиум и фрагмент исходного рельефа; не физическое исполнительное измерение.", "presentation": "Остекление и студийный свет настроены для презентации. 1764 треугольников условной обстановки в отдельном узле DISPLAY_ONLY_INTERIOR_CURATED, если count больше нуля. Обстановка не часть источника, исключается в режиме сетки; исходные геометрические буферы сохранены. Не официальная ВПМ/согласование. В версии 34 отображение исправлено: удалено 29 подтверждённых покрытых/дублированных граней; 6323 граней с близким совпадением глубины получили локальный depth bias без изменения вершин. Исходная версия отдельно сохранена. В версии 35 основное стекло приведено к точным нейтральным оптическим параметрам Sixty5. Интенсивность отражений только на прозрачном материале умножена на 2,05; существующее HDR-окружение и общий свет не менялись. V40: 852 исходных треугольника наружной балконной остеклённой оболочки разделены по фактическим панельным плоскостям, 3096 треугольников окон сохранены. 651 существующая граница проверена, 3302 исходных узких грани профиля получили нейтральное сатиновое покрытие, 118 отсутствующих границ дополнены 1416 презентационными треугольниками на границах существующих стёкол. Новые профили скрываются в режиме сетки. V47: только две верхние балконные кровли (24 исходных треугольника) получили нейтрально-серый цвет существующей кровли. Геометрия и назначение остальных поверхностей сохранены.", "reflection_environment": {"source": "https://polyhaven.com/a/urban_courtyard_02", "license": "CC0", "usage": "Низкая доля реального HDR окружения смешана с существующим студийным освещением; презентационные отражения, не реальное окружение объекта."}, "reflection_runtime": "V41: более мягкий динамический слой с 4,5% фронтального отражения (до 12% при скользящем угле); наружное балконное стекло Nordic ещё слабее. CC0-панорама упакована в 512px октаэдрическое отображение, один выбор текстуры и без тригонометрии на пиксель. Во время вращения рендерится активная карточка, модели остаются в памяти.", "reflection_preview": {"source": "https://polyhaven.com/a/urban_courtyard_02", "license": "CC0", "usage": "Презентационный динамический слой отражений."}, "interaction_runtime": "V44: возвращены только четыре нижние кнопки камеры (+, −, сброс, полноэкранный режим). Сетка и гизмо отсутствуют; нет покадрового обновления DOM. Модели и очередь загрузки сохранены.", "presentation_v49": "Presentation only: removed 804 speculative textile and plaster triangles visibly protruding at balconies; pixel-level geometry match to user screenshot, structural posts and all source glass/frames unchanged.", "web_model_gzip_sha256_v49": "d6bd30cf447270205d7b79a7d6b741e7c71edbcd18e9b5fc1cb3436ebace9022"}, {"project": "Randolph Residence", "source": "Исходная архитектурная модель OpeningDesign. CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/; https://gitlab.com/openingdesign/223_randolph_st__atlanta. Презентационная адаптация остекления и подиума; не официальное согласование.", "presentation": "Остекление и студийный свет настроены для презентации. 384 треугольников условной обстановки в отдельном узле DISPLAY_ONLY_INTERIOR_CURATED, если count больше нуля. Обстановка не часть источника, исключается в режиме сетки; исходные геометрические буферы сохранены. Не официальная ВПМ/согласование. В версии 34 отображение исправлено: удалено 65 подтверждённых покрытых/дублированных граней; 2128 граней с близким совпадением глубины получили локальный depth bias без изменения вершин. Исходная версия отдельно сохранена. В версии 35 основное стекло приведено к точным нейтральным оптическим параметрам Sixty5. Интенсивность отражений только на прозрачном материале умножена на 2,05; существующее HDR-окружение и общий свет не менялись.", "reflection_environment": {"source": "https://polyhaven.com/a/residential_garden", "license": "CC0", "usage": "Низкая доля реального HDR окружения смешана с существующим студийным освещением; презентационные отражения, не реальное окружение объекта."}, "reflection_runtime": "V41: более мягкий динамический слой с 4,5% фронтального отражения (до 12% при скользящем угле); наружное балконное стекло Nordic ещё слабее. CC0-панорама упакована в 512px октаэдрическое отображение, один выбор текстуры и без тригонометрии на пиксель. Во время вращения рендерится активная карточка, модели остаются в памяти.", "reflection_preview": {"source": "https://polyhaven.com/a/residential_garden", "license": "CC0", "usage": "Презентационный динамический слой отражений."}, "interaction_runtime": "V44: возвращены только четыре нижние кнопки камеры (+, −, сброс, полноэкранный режим). Сетка и гизмо отсутствуют; нет покадрового обновления DOM. Модели и очередь загрузки сохранены.", "presentation_v48": "Presentation only: 421 vertical paving faces reassigned, 506 flagged terrain/asphalt triangles corrected by normals; speculative plaster and textile display primitives detached; 32 unframed source glass panels outlined with presentation profiles.", "web_model_gzip_sha256_v48": "d3f249472d35978e34b4f14182582604eabc22c30b92d22d70b147e09194b282"}, {"project": "Colladay Residence", "source": "Исходная архитектурная модель OpeningDesign, Christeson Residence. CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/; https://gitlab.com/openingdesign/2154_colladay_dr. Презентационные материалы по исходным категориям и отдельный подиум; не официальное согласование.", "presentation": "Остекление и студийный свет настроены для презентации. 852 треугольников условной обстановки в отдельном узле DISPLAY_ONLY_INTERIOR_CURATED, если count больше нуля. Обстановка не часть источника, исключается в режиме сетки; исходные геометрические буферы сохранены. Не официальная ВПМ/согласование. В версии 34 отображение исправлено: удалено 4010 подтверждённых покрытых/дублированных граней; 3464 граней с близким совпадением глубины получили локальный depth bias без изменения вершин. Исходная версия отдельно сохранена. В версии 35 основное стекло приведено к точным нейтральным оптическим параметрам Sixty5. Интенсивность отражений только на прозрачном материале умножена на 2,05; существующее HDR-окружение и общий свет не менялись.", "reflection_environment": {"source": "https://polyhaven.com/a/residential_garden", "license": "CC0", "usage": "Низкая доля реального HDR окружения смешана с существующим студийным освещением; презентационные отражения, не реальное окружение объекта."}, "reflection_runtime": "V41: более мягкий динамический слой с 4,5% фронтального отражения (до 12% при скользящем угле); наружное балконное стекло Nordic ещё слабее. CC0-панорама упакована в 512px октаэдрическое отображение, один выбор текстуры и без тригонометрии на пиксель. Во время вращения рендерится активная карточка, модели остаются в памяти.", "reflection_preview": {"source": "https://polyhaven.com/a/residential_garden", "license": "CC0", "usage": "Презентационный динамический слой отражений."}, "interaction_runtime": "V44: возвращены только четыре нижние кнопки камеры (+, −, сброс, полноэкранный режим). Сетка и гизмо отсутствуют; нет покадрового обновления DOM. Модели и очередь загрузки сохранены.", "presentation_v48": "Presentation only: overlapping opaque display surfaces clipped to source opening; 150 fully overlapping coping faces suppressed; 7 repeated source window families material reclassified.", "web_model_gzip_sha256_v48": "d976bc1f7c122ec42ce691e860a65f1c73b14e8476ec38333e7230a429723f0c"}, {"project": "Vienna ZDB", "source": "Источник TU Wien, анонимизированный проект жилого здания в Вене; https://doi.org/10.48436/wzp90-dmf60 · CC BY 4.0. Отображение материалов и условный секционный подиум по исходной отметке этажа. При переключении на сетку подиум скрывается, открывая исходную подземную геометрию. Не исполнительная съёмка, не официально принятая модель АГР.", "presentation": "Остекление и студийный свет настроены для презентации. 828 треугольников условной обстановки в отдельном узле DISPLAY_ONLY_INTERIOR_CURATED, если count больше нуля. Обстановка не часть источника, исключается в режиме сетки; исходные геометрические буферы сохранены. Не официальная ВПМ/согласование. В версии 34 отображение исправлено: удалено 242 подтверждённых покрытых/дублированных граней; 9183 граней с близким совпадением глубины получили локальный depth bias без изменения вершин. Исходная версия отдельно сохранена. В версии 35 основное стекло приведено к точным нейтральным оптическим параметрам Sixty5. Интенсивность отражений только на прозрачном материале умножена на 2,05; существующее HDR-окружение и общий свет не менялись.", "reflection_environment": {"source": "https://polyhaven.com/a/urban_courtyard_02", "license": "CC0", "usage": "Низкая доля реального HDR окружения смешана с существующим студийным освещением; презентационные отражения, не реальное окружение объекта."}, "reflection_runtime": "V41: более мягкий динамический слой с 4,5% фронтального отражения (до 12% при скользящем угле); наружное балконное стекло Nordic ещё слабее. CC0-панорама упакована в 512px октаэдрическое отображение, один выбор текстуры и без тригонометрии на пиксель. Во время вращения рендерится активная карточка, модели остаются в памяти.", "reflection_preview": {"source": "https://polyhaven.com/a/urban_courtyard_02", "license": "CC0", "usage": "Презентационный динамический слой отражений."}, "interaction_runtime": "V44: возвращены только четыре нижние кнопки камеры (+, −, сброс, полноэкранный режим). Сетка и гизмо отсутствуют; нет покадрового обновления DOM. Модели и очередь загрузки сохранены.", "presentation_v48": "Presentation only: 31 outward-facing roof metal faces reassigned to non-depth-biased material; mesh geometry unchanged.", "web_model_gzip_sha256_v48": "169e873caca59cec6527724a8ab9745e7952ab1c3976567ea79cca01eb308da3"}, {"project": "TUM Study Center", "source": "Учебная концепция BIM.project 2025/26 Technische Universität München, GNI BIM Dataset v1.0.0 (Wang, Fuchs, Wu, Esser, Wrabel, Borrmann), https://doi.org/10.5281/zenodo.19722012 · CC BY 4.0. Не построенный объект. Презентационная адаптация, два подтверждённых ограждения соседнего перехода исключены только из демонстрационного вида.", "presentation": "Остекление и студийный свет настроены для презентации. 564 треугольников условной обстановки в отдельном узле DISPLAY_ONLY_INTERIOR_CURATED, если count больше нуля. Обстановка не часть источника, исключается в режиме сетки; исходные геометрические буферы сохранены. Не официальная ВПМ/согласование. В версии 34 отображение исправлено: удалено 420 подтверждённых покрытых/дублированных граней; 605 граней с близким совпадением глубины получили локальный depth bias без изменения вершин. Исходная версия отдельно сохранена. В версии 35 основное стекло приведено к точным нейтральным оптическим параметрам Sixty5. Интенсивность отражений только на прозрачном материале умножена на 2,05; существующее HDR-окружение и общий свет не менялись.", "reflection_environment": {"source": "https://polyhaven.com/a/urban_courtyard_02", "license": "CC0", "usage": "Низкая доля реального HDR окружения смешана с существующим студийным освещением; презентационные отражения, не реальное окружение объекта."}, "reflection_runtime": "V41: более мягкий динамический слой с 4,5% фронтального отражения (до 12% при скользящем угле); наружное балконное стекло Nordic ещё слабее. CC0-панорама упакована в 512px октаэдрическое отображение, один выбор текстуры и без тригонометрии на пиксель. Во время вращения рендерится активная карточка, модели остаются в памяти.", "reflection_preview": {"source": "https://polyhaven.com/a/urban_courtyard_02", "license": "CC0", "usage": "Презентационный динамический слой отражений."}, "interaction_runtime": "V44: возвращены только четыре нижние кнопки камеры (+, −, сброс, полноэкранный режим). Сетка и гизмо отсутствуют; нет покадрового обновления DOM. Модели и очередь загрузки сохранены."}, {"project": "American Extended Farmhouse", "source": "Архитектурный проект Jay Osborne / FreeFarmhouse: https://www.freefarmhouse.com/downloads · CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Авторская проектная модель, не исполнительная. Презентационная адаптация, отдельный подиум; исходный рельеф скрыт только в 360 и доступен в режиме сетки. 24 треугольника утеплителя без подтверждённых исходных UV. Не официальное согласование.", "presentation": "Остекление настроено для презентации. Исходные интерьеры и кровля сохранены, новая обстановка не добавлялась. В версии 34 отображение исправлено: удалено 1183 подтверждённых покрытых/дублированных граней; 386 граней с близким совпадением глубины получили локальный depth bias без изменения вершин. Исходная версия отдельно сохранена. В версии 35 основное стекло приведено к точным нейтральным оптическим параметрам Sixty5. Интенсивность отражений только на прозрачном материале умножена на 2,05; существующее HDR-окружение и общий свет не менялись.", "reflection_environment": {"source": "https://polyhaven.com/a/residential_garden", "license": "CC0", "usage": "Низкая доля реального HDR окружения смешана с существующим студийным освещением; презентационные отражения, не реальное окружение объекта."}, "reflection_runtime": "V41: более мягкий динамический слой с 4,5% фронтального отражения (до 12% при скользящем угле); наружное балконное стекло Nordic ещё слабее. CC0-панорама упакована в 512px октаэдрическое отображение, один выбор текстуры и без тригонометрии на пиксель. Во время вращения рендерится активная карточка, модели остаются в памяти.", "reflection_preview": {"source": "https://polyhaven.com/a/residential_garden", "license": "CC0", "usage": "Презентационный динамический слой отражений."}, "interaction_runtime": "V44: возвращены только четыре нижние кнопки камеры (+, −, сброс, полноэкранный режим). Сетка и гизмо отсутствуют; нет покадрового обновления DOM. Модели и очередь загрузки сохранены."}, {"project": "Southern Farmhouse", "source": "Архитектурный проект Jay Osborne / FreeFarmhouse (2023): https://www.freefarmhouse.com/downloads · CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Презентационная отделка материалов по авторским чертежам A2.0, исходные текстуры и геометрия сохранены. Подиум отдельный, отметка соответствует исходной опоре ступеней; не исполнительная модель и не официальное согласование.", "presentation": "Остекление и студийный свет настроены для презентации. 72 треугольников условной обстановки в отдельном узле DISPLAY_ONLY_INTERIOR_CURATED, если count больше нуля. Обстановка не часть источника, исключается в режиме сетки; исходные геометрические буферы сохранены. Не официальная ВПМ/согласование. В версии 34 отображение исправлено: удалено 104 подтверждённых покрытых/дублированных граней; 19 граней с близким совпадением глубины получили локальный depth bias без изменения вершин. Исходная версия отдельно сохранена. В версии 35 основное стекло приведено к точным нейтральным оптическим параметрам Sixty5. Интенсивность отражений только на прозрачном материале умножена на 2,05; существующее HDR-окружение и общий свет не менялись.", "reflection_environment": {"source": "https://polyhaven.com/a/residential_garden", "license": "CC0", "usage": "Низкая доля реального HDR окружения смешана с существующим студийным освещением; презентационные отражения, не реальное окружение объекта."}, "reflection_runtime": "V41: более мягкий динамический слой с 4,5% фронтального отражения (до 12% при скользящем угле); наружное балконное стекло Nordic ещё слабее. CC0-панорама упакована в 512px октаэдрическое отображение, один выбор текстуры и без тригонометрии на пиксель. Во время вращения рендерится активная карточка, модели остаются в памяти.", "reflection_preview": {"source": "https://polyhaven.com/a/residential_garden", "license": "CC0", "usage": "Презентационный динамический слой отражений."}, "interaction_runtime": "V44: возвращены только четыре нижние кнопки камеры (+, −, сброс, полноэкранный режим). Сетка и гизмо отсутствуют; нет покадрового обновления DOM. Модели и очередь загрузки сохранены."}]</script></body>
+</html>
