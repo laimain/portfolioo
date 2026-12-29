@@ -1,10 +1,10 @@
-name: Publish portfolio v49
+name: Publish portfolio
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 concurrency:
@@ -19,21 +19,23 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Import and verify exact published source
-        run: python3 tools/import_v49.py
-      - name: Preserve imported files in the repository
+      - name: Verify the current static portfolio
         run: |
-          git add dist
-          if ! git diff --cached --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Preserve verified portfolio v49 static files"
-            git push origin HEAD:main
-          fi
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path('dist')
+          manifest = json.loads(pathlib.Path('portfolio-manifest.json').read_text())
+          for rel, expected in manifest.items():
+              path = root / rel
+              assert path.is_file(), f'Missing {rel}'
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, f'Hash mismatch: {rel}'
+          assert len(manifest) == len([p for p in root.rglob('*') if p.is_file()])
+          print(f'Verified {len(manifest)} current portfolio files')
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-      - name: Deploy exact verified portfolio
+      - name: Deploy verified portfolio
         id: deployment
         uses: actions/deploy-pages@v4
